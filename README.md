@@ -33,7 +33,7 @@ The player (@) navigates through a randomly generated maze to reach the end (*),
 
 ## Requirements
 
-- Kotlin 2.3,0
+- Kotlin 2.3.0
 - Java JDK installed
 
 ## How to Run
