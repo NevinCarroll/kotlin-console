@@ -33,12 +33,14 @@ var running = true // True while the program is running
 fun loadMaze(fileNum: Int) {
     maze = File("resources/maze$fileNum.txt").readLines(Charsets.UTF_8)
 
+    // Convert maze file to tile types and load them into an array
     for ((rowIndex, row) in maze!!.withIndex()) {
         for ((columnIndex, col) in row.withIndex()) {
             val tileType = when (col) {
                 '0' -> TileType.OPEN
                 '1' -> TileType.WALL
-                else -> TileType.END
+                '*' -> TileType.END
+                else -> throw IllegalArgumentException("Invalid tile type at row $rowIndex, column $col, in maze$fileNum.text") // Thrown exception when maze file has illegal arguments
             }
             tiles[rowIndex][columnIndex] = Tile(tileType)
         }
